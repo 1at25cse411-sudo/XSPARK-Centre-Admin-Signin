@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Asset and Youth Mapping | Role-based Sign In</title>
+  <style>
+    :root {
+      --purple: #563477;
+      --purple-dark: #3f255b;
+      --light: #f5f1f8;
+      --ink: #282332;
+      --muted: #6d6875;
+      --border: #e5ddeb;
+      --success: #176b43;
+      --danger: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--light);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--purple);
+      color: white;
+      padding: 25px 16px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 6px; font-size: clamp(22px, 4vw, 30px); }
+    header p { margin: 0; opacity: .92; }
+    main { width: min(940px, 92%); margin: 28px auto; }
+    .panel {
+      background: white;
+      padding: clamp(18px, 4vw, 26px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 5px 22px #2b183015;
+      margin-bottom: 20px;
+    }
+    h2 { color: var(--purple); margin: 0 0 12px; }
+    h3 { color: var(--purple); margin: 20px 0 8px; }
+    label { display: block; font-weight: bold; margin: 13px 0 6px; }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d8d0df;
+      border-radius: 8px;
+      font-size: 16px;
+      background: white;
+      color: var(--ink);
+    }
+    input:focus { outline: 3px solid #d9c5eb; border-color: var(--purple); }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 16px;
+      background: var(--purple);
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    button:hover { background: var(--purple-dark); }
+    button:focus-visible { outline: 3px solid #b28bd0; outline-offset: 2px; }
+    .full { width: 100%; margin-top: 16px; }
+    .secondary { background: #eee7f4; color: var(--purple); }
+    .secondary:hover { background: #e2d5ed; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .accounts {
+      background: #f8f5fa;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 15px;
+      margin-top: 16px;
+    }
+    .accounts p { margin: 5px 0; font-size: 14px; }
+    .error { color: var(--danger); min-height: 22px; font-size: 14px; }
+    .success { color: var(--success); min-height: 22px; font-size: 14px; }
+    .hidden { display: none !important; }
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .identity {
+      background: #f8f5fa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+    }
+    .role {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 20px;
+      background: #eee7f4;
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .tile {
+      background: #faf8fc;
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 10px;
+    }
+    .tile h3 { margin: 0 0 7px; font-size: 16px; }
+    .tile p { margin: 0; }
+    .notice { border-left: 4px solid #b28bd0; padding: 12px 14px; background: #faf7fc; }
+    ul { line-height: 1.8; }
+    hr { border: 0; border-top: 1px solid #eee; margin: 20px 0; }
+    footer { text-align: center; color: var(--muted); padding: 15px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Community Asset and Youth Mapping</h1>
+    <p>Connecting young people with community resources</p>
+  </header>
+
+  <main>
+    <section id="loginPanel" class="panel">
+      <h2>Demo Sign In</h2>
+      <p class="muted">Sign in with a demo account. The dashboard and available actions depend on your role.</p>
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required placeholder="Enter username">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+        <button class="full" type="submit">Sign In</button>
+      </form>
+      <p id="loginError" class="error" role="alert" aria-live="polite"></p>
+      <div class="accounts">
+        <b>Demo accounts</b>
+        <p><b>Centre Team:</b> <code>centre_demo</code> / <code>centre123</code></p>
+        <p><b>Admin:</b> <code>admin_demo</code> / <code>admin123</code></p>
+      </div>
+      <p class="muted">Classroom prototype only. Do not enter real or sensitive credentials.</p>
+    </section>
+
+    <section id="dashboard" class="panel hidden" aria-live="polite">
+      <div class="topline">
+        <div class="identity">
+          <div><b>Signed-in user:</b> <span id="signedInUser"></span></div>
+          <div><b>Current role:</b> <span id="roleBadge" class="role"></span></div>
+        </div>
+        <button id="signOut" class="secondary" type="button">Sign Out</button>
+      </div>
+      <hr>
+
+      <section id="centreTeamView" class="hidden">
+        <h2>Centre-Team Dashboard</h2>
+        <p class="muted">Centre Team users can view community resource categories and add a resource to the demo list.</p>
+        <div class="grid">
+          <div class="tile"><h3>Education</h3><p class="muted">Schools, libraries and learning centres.</p></div>
+          <div class="tile"><h3>Healthcare</h3><p class="muted">Clinics and health support facilities.</p></div>
+          <div class="tile"><h3>Sports &amp; Recreation</h3><p class="muted">Playgrounds and sports facilities.</p></div>
+          <div class="tile"><h3>Skill Development</h3><p class="muted">Training and skill-building centres.</p></div>
+          <div class="tile"><h3>Employment</h3><p class="muted">Career guidance and job resources.</p></div>
+          <div class="tile"><h3>Community Facilities</h3><p class="muted">Community halls and public facilities.</p></div>
+        </div>
+        <h3>Centre-Team action: Add a Community Resource</h3>
+        <label for="resourceName">Resource name</label>
+        <input id="resourceName" placeholder="e.g. Community Library">
+        <button id="addResource" type="button" style="margin-top:10px">Add Resource</button>
+        <p id="resourceMessage" class="success" role="status" aria-live="polite"></p>
+        <ul id="resourceList"><li>Community Library — Education (sample)</li></ul>
+      </section>
+
+      <section id="adminView" class="hidden">
+        <h2>Admin Dashboard</h2>
+        <p class="muted">Admin users have a separate dashboard and can use the Centre Setup action.</p>
+        <div class="notice"><b>Admin-only action:</b> Centre Setup. This panel is not shown to Centre Team users.</div>
+        <h3>Admin action: Save Centre Details</h3>
+        <form id="centreForm">
+          <label for="centreName">Centre name</label>
+          <input id="centreName" placeholder="Enter centre name" required>
+          <label for="centreLocation">Area / Location</label>
+          <input id="centreLocation" placeholder="Enter area or location" required>
+          <label for="centreFacilities">Facilities available</label>
+          <input id="centreFacilities" placeholder="e.g. Library, sports ground">
+          <button type="submit" style="margin-top:14px">Save Centre Details</button>
+        </form>
+        <p id="centreMessage" class="success" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+  </main>
+
+  <footer>XSPARK | Community Asset and Youth Mapping | Prototype demonstration</footer>
+
+  <script>
+    // Fictional credentials for a classroom demonstration only.
+    // Production authentication must be implemented securely on a server.
+    const demoAccounts = {
+      centre_demo: { password: "centre123", role: "Centre Team" },
+      admin_demo: { password: "admin123", role: "Admin" }
+    };
+
+    let currentSession = null;
+
+    const loginPanel = document.getElementById("loginPanel");
+    const dashboard = document.getElementById("dashboard");
+    const centreTeamView = document.getElementById("centreTeamView");
+    const adminView = document.getElementById("adminView");
+    const loginForm = document.getElementById("loginForm");
+
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const account = demoAccounts[username];
+
+      if (!account || account.password !== password) {
+        document.getElementById("loginError").textContent =
+          "Invalid username or password. Please check your details and try again.";
+        return;
+      }
+
+      currentSession = { username: username, role: account.role };
+
+      document.getElementById("loginError").textContent = "";
+      document.getElementById("signedInUser").textContent = currentSession.username;
+      document.getElementById("roleBadge").textContent = currentSession.role;
+
+      loginPanel.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+
+      // Show only the dashboard and actions belonging to the signed-in role.
+      const isCentreTeam = currentSession.role === "Centre Team";
+      centreTeamView.classList.toggle("hidden", !isCentreTeam);
+      adminView.classList.toggle("hidden", isCentreTeam);
+    });
+
+    document.getElementById("signOut").addEventListener("click", function () {
+      currentSession = null;
+
+      dashboard.classList.add("hidden");
+      centreTeamView.classList.add("hidden");
+      adminView.classList.add("hidden");
+      loginPanel.classList.remove("hidden");
+
+      loginForm.reset();
+      document.getElementById("loginError").textContent = "";
+      document.getElementById("resourceMessage").textContent = "";
+      document.getElementById("centreMessage").textContent = "";
+      document.getElementById("resourceName").value = "";
+      document.getElementById("centreForm").reset();
+    });
+
+    document.getElementById("addResource").addEventListener("click", function () {
+      // Keep this action limited to an active Centre Team demo session.
+      if (!currentSession || currentSession.role !== "Centre Team") return;
+
+      const field = document.getElementById("resourceName");
+      const name = field.value.trim();
+      const message = document.getElementById("resourceMessage");
+
+      if (!name) {
+        message.textContent = "Please enter a resource name before adding it.";
+        return;
+      }
+
+      const item = document.createElement("li");
+      item.textContent = name + " — Added resource (demo)";
+      document.getElementById("resourceList").appendChild(item);
+      field.value = "";
+      message.textContent = "Resource added to the Centre-Team demo list.";
+    });
+
+    document.getElementById("centreForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      // Keep this action limited to an active Admin demo session.
+      if (!currentSession || currentSession.role !== "Admin") return;
+
+      const name = document.getElementById("centreName").value.trim();
+      const location = document.getElementById("centreLocation").value.trim();
+      const facilities = document.getElementById("centreFacilities").value.trim();
+
+      if (!name || !location) {
+        document.getElementById("centreMessage").textContent =
+          "Please enter both the centre name and location.";
+        return;
+      }
+
+      document.getElementById("centreMessage").textContent =
+        "Demo centre details saved: " + name + " | " + location +
+        (facilities ? " | " + facilities : "");
+    });
+  </script>
+</body>
+</html>
