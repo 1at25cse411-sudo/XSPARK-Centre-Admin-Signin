@@ -1,40 +1,40 @@
 # XSPARK — Centre-Team and Admin Sign-In
 
-This folder contains the implementation for **Subtask 5: Add centre-team and admin sign-in** in the Community Asset and Youth Mapping prototype.
+This project implements a front-end demonstration of role-based sign-in for the Community Asset and Youth Mapping prototype.
 
 ## Files
-- `index.html` — complete responsive demo with HTML, CSS and JavaScript.
+- `index.html` — responsive sign-in page and role-specific dashboards.
 
 ## Run locally
-1. Download or clone this project folder.
+1. Download or clone this project.
 2. Open `index.html` in a browser.
-3. Use one of the demo accounts below.
+3. Sign in with one of the demo accounts below.
 
 ## Demo accounts
+
 | Role | Username | Password |
 |---|---|---|
 | Centre Team | `centre_demo` | `centre123` |
 | Admin | `admin_demo` | `admin123` |
 
-## Features
-- Separate Centre-Team and Admin demo sign-ins.
-- Visible signed-in username and role.
-- Centre-Team dashboard with community resource categories and an add-resource demo.
-- Admin-only Centre Setup panel.
-- Invalid-login message and sign-out button.
-- Responsive layout for mobile and desktop.
+## Implemented behaviour
 
-## Suggested GitHub Pull Request
-**Branch:** `feature/centre-admin-signin`  
-**PR title:** `Add centre-team and admin demo sign-in`  
+- Validates the demo username and password and displays an error for invalid credentials.
+- Displays the signed-in username and role after successful sign-in.
+- Shows only the Centre-Team dashboard to the Centre Team demo account.
+- Shows only the Admin dashboard to the Admin demo account.
+- Centre-Team-specific action: add a community resource to the demo list.
+- Admin-specific action: enter and save centre setup details in the demo interface.
+- Provides a Sign Out button that returns the user to the sign-in screen and clears the demo session.
+- Uses responsive layouts for mobile and desktop.
 
-**PR description:**
-- Added separate demo accounts for Centre Team and Admin.
-- Added role-based dashboard visibility and role indicator.
-- Added Centre-Team resource directory and demo add-resource interaction.
-- Added Admin-only Centre Setup form.
-- Added invalid-login handling and sign-out.
-- Tested both roles and the sign-out flow in a browser.
+## Suggested verification
 
-## Important security note
-This is a front-end classroom prototype. The demo credentials are visible in JavaScript and are not secure authentication. A production application must use server-side authentication, password hashing, secure sessions and server-enforced role permissions.
+1. Sign in as `centre_demo` / `centre123`. Confirm that the role badge says **Centre Team**, the Centre-Team dashboard appears, and the Add Resource action works.
+2. Sign out. Confirm that the sign-in form returns.
+3. Sign in as `admin_demo` / `admin123`. Confirm that the role badge says **Admin**, the Admin dashboard appears, and the Centre Setup action works.
+4. Try an incorrect password and confirm that an error message appears.
+
+## Security note
+
+This is a front-end classroom prototype. Demo credentials are visible in JavaScript and are not secure authentication. A production application must use server-side authentication, password hashing, secure sessions and server-enforced role permissions.
